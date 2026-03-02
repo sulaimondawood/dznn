@@ -1,0 +1,72 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-brand-bg: #f5f2ed;
+  --color-brand-ink: #1a1a1a;
+  --color-brand-muted: #6b6b63;
+  --color-brand-border: #d1d1cb;
+  --color-brand-accent: #4a4a3a;
+}
+
+@layer base {
+  body {
+    @apply bg-brand-bg text-brand-ink font-sans antialiased selection:bg-brand-ink selection:text-brand-bg;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-serif tracking-tight font-medium;
+  }
+
+  code {
+    @apply font-mono;
+  }
+}
+
+/* Custom spacing for editorial rhythm */
+.section-spacing {
+  @apply py-32 md:py-48;
+}
+
+.grain {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+.content-max-width {
+  @apply max-w-7xl mx-auto px-8;
+}
+
+.vertical-text {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  @apply text-[10px] uppercase tracking-[0.2em] font-sans font-semibold text-brand-muted;
+}
+
+.oval-mask {
+  border-radius: 9999px;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+}
+
+.divider-h {
+  @apply h-px w-full bg-brand-border;
+}
+
+.divider-v {
+  @apply w-px h-full bg-brand-border;
+}
